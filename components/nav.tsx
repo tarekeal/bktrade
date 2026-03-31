@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { Menu, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,10 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { locale, t, setLocale } = useTranslation();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   const navLinks = [
     { label: t.nav.services, href: "#services" },
@@ -81,6 +86,15 @@ export default function Nav() {
             ))}
           </div>
 
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="hidden md:flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Toggle theme"
+          >
+            {mounted && (theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />)}
+          </button>
+
           <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
             <Link href="#contact">{t.nav.cta}</Link>
           </Button>
@@ -99,7 +113,17 @@ export default function Nav() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <nav className="flex flex-col gap-6 pt-8" aria-label="Mobile navigation">
-                {/* Language Switcher (mobile) */}
+                {/* Language & Theme (mobile) */}
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className="h-8 w-8 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors border border-border"
+                    aria-label="Toggle theme"
+                  >
+                    {mounted && (theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />)}
+                  </button>
+                </div>
+
                 <div className="flex gap-1" role="group" aria-label="Language switcher">
                   {locales.map((loc) => (
                     <button
