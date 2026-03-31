@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { I18nProvider } from "@/lib/i18n";
-import { Space_Grotesk, DM_Serif_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Lora } from "next/font/google";
 import "./globals.css";
 
-const fontSans = Space_Grotesk({
+const fontSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-plus-jakarta-sans",
 });
 
-const fontSerif = DM_Serif_Display({
+const fontSerif = Lora({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-dm-serif-display",
+  weight: ["400", "600"],
+  variable: "--font-lora",
 });
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${fontSans.variable} ${fontSerif.variable} dark`}
+      className={`${fontSans.variable} ${fontSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
