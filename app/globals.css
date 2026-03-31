@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* ===== Dark-first Design System for BK Trade ===== */
+
+:root {
+  /* Primary: Deep navy blue */
+  --primary: 220 70% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Amber / construction orange */
+  --secondary: 35 90% 55%;
+  --secondary-foreground: 0 0% 100%;
+
+  /* Accent */
+  --accent: 220 40% 96%;
+  --accent-foreground: 220 70% 50%;
+
+  /* Surface & Background (dark by default) */
+  --background: 220 25% 4%;
+  --foreground: 240 5% 96%;
+
+  /* Card */
+  --card: 220 18% 8%;
+  --card-foreground: 240 5% 96%;
+
+  /* Popover */
+  --popover: 220 18% 8%;
+  --popover-foreground: 240 5% 96%;
+
+  /* Muted */
+  --muted: 220 12% 12%;
+  --muted-foreground: 220 5% 64%;
+
+  /* Border */
+  --border: 220 10% 18%;
+  --input: 220 10% 18%;
+  --ring: 220 70% 50%;
+
+  /* Destructive */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Shape */
+  --radius: 0.625rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+
+  /* Animation */
+  --duration-micro: 200ms;
+  --duration-page: 500ms;
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-distance: 32px;
+  --anim-stagger: 0.1s;
+}
+
+/* Light theme override */
+.light {
+  --primary: 220 70% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 35 90% 55%;
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 220 40% 96%;
+  --accent-foreground: 220 70% 30%;
+
+  --background: 0 0% 100%;
+  --foreground: 220 25% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 25% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 25% 10%;
+
+  --muted: 220 15% 95%;
+  --muted-foreground: 220 5% 45%;
+
+  --border: 220 13% 90%;
+  --input: 220 13% 90%;
+  --ring: 220 70% 50%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: var(--font-space-grotesk);
+  --font-serif: var(--font-dm-serif-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility classes for card hover */
+.card-hover {
+  transition: box-shadow var(--duration-micro) var(--ease-default),
+              transform var(--duration-micro) var(--ease-default);
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
