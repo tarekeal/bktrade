@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "BK Trade",
   description:
-    "Expert construction, renovation, and finishing services for residential and commercial projects across Brussels and Brabant.",
+    "Expert construction, renovation, and finishing services for residential and commercial projects across Belgium.",
   url: "https://bktrade.be",
   email: "info@bktrade.be",
   phone: "+32 2 123 45 67",

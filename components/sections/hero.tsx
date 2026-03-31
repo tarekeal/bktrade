@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Building2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { staggerContainer, fadeUp } from "@/lib/animations";
@@ -61,8 +61,15 @@ export default function Hero() {
 
           {/* Visual Column */}
           <motion.div variants={fadeUp} className="w-full">
-            <div className="aspect-[4/3] rounded-[var(--radius)] bg-gradient-to-br from-secondary/20 to-primary/10 border border-border flex items-center justify-center">
-              <Building2 className="h-24 w-24 text-secondary/40" />
+            <div className="aspect-[4/3] rounded-[var(--radius)] relative overflow-hidden border border-border">
+              <Image
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&h=675&fit=crop"
+                alt="Construction site in Belgium"
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+              />
             </div>
           </motion.div>
         </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Hammer } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { siteConfig } from "@/lib/config";
@@ -42,11 +42,13 @@ export default function CTA() {
 
           {/* Visual Column */}
           <motion.div variants={fadeUp}>
-            <div className="aspect-[4/3] rounded-xl bg-gradient-to-br from-secondary/20 to-primary/10 flex items-center justify-center">
-              <Hammer
-                className="h-24 w-24 text-secondary/40"
-                strokeWidth={1.2}
-                aria-hidden="true"
+            <div className="aspect-[4/3] rounded-xl relative overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&h=675&fit=crop"
+                alt="Construction team at work"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </motion.div>

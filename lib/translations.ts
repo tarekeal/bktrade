@@ -19,10 +19,10 @@ export const translations = {
       cta: "Demander un devis",
     },
     hero: {
-      badge: "Construction & Rénovation à Bruxelles",
-      headline: "Construire Bruxelles,\nProjet après Projet",
+      badge: "Construction & Rénovation en Belgique",
+      headline: "Construire la Belgique,\nProjet après Projet",
       subtitle:
-        "Services experts en construction, rénovation et finition pour projets résidentiels et commerciaux à Bruxelles et en Brabant.",
+        "Services experts en construction, rénovation et finition pour projets résidentiels et commerciaux partout en Belgique.",
       cta_primary: "Devis Gratuit",
       cta_secondary: "Voir Nos Projets",
     },
@@ -74,14 +74,14 @@ export const translations = {
       badge: "Nos Réalisations",
       title: "Projets en Vedette",
       subtitle:
-        "Découvrez une sélection de nos projets récents à travers Bruxelles et sa région.",
+        "Découvrez une sélection de nos projets récents à travers toute la Belgique.",
       items: [
         { title: "Rénovation Maison de Maître", location: "Uccle, Bruxelles", type: "Résidentiel" },
-        { title: "Aménagement Bureau Commercial", location: "Quartier Européen", type: "Commercial" },
-        { title: "Restauration Appartement Art Déco", location: "Ixelles", type: "Restauration" },
-        { title: "Villa Nouvelle Construction", location: "Tervuren", type: "Construction Neuve" },
-        { title: "Intérieur Restaurant", location: "Saint-Gilles", type: "Commercial" },
-        { title: "Maison de Ville Patrimoniale", location: "Sablon", type: "Restauration" },
+        { title: "Aménagement Bureau Commercial", location: "Anvers", type: "Commercial" },
+        { title: "Restauration Appartement Art Déco", location: "Ixelles, Bruxelles", type: "Restauration" },
+        { title: "Villa Nouvelle Construction", location: "Waterloo", type: "Construction Neuve" },
+        { title: "Intérieur Restaurant", location: "Gand", type: "Commercial" },
+        { title: "Maison de Ville Patrimoniale", location: "Namur", type: "Restauration" },
       ],
       view_all: "Voir Tous les Projets",
     },
@@ -165,7 +165,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Services experts en construction, rénovation et finition pour projets résidentiels et commerciaux à Bruxelles et en Brabant.",
+        "Services experts en construction, rénovation et finition pour projets résidentiels et commerciaux partout en Belgique.",
       services_title: "Services",
       services: [
         "Rénovation Résidentielle",
@@ -192,10 +192,10 @@ export const translations = {
       cta: "Offerte Aanvragen",
     },
     hero: {
-      badge: "Bouw & Renovatie in Brussel",
-      headline: "Brussel Bouwen,\nProject na Project",
+      badge: "Bouw & Renovatie in België",
+      headline: "België Bouwen,\nProject na Project",
       subtitle:
-        "Deskundige bouw-, renovatie- en afwerkingsdiensten voor residentiële en commerciële projecten in Brussel en Brabant.",
+        "Deskundige bouw-, renovatie- en afwerkingsdiensten voor residentiële en commerciële projecten in heel België.",
       cta_primary: "Gratis Offerte",
       cta_secondary: "Bekijk Onze Projecten",
     },
@@ -247,14 +247,14 @@ export const translations = {
       badge: "Ons Werk",
       title: "Uitgelichte Projecten",
       subtitle:
-        "Ontdek een selectie van onze recente projecten doorheen Brussel en omgeving.",
+        "Ontdek een selectie van onze recente projecten doorheen heel België.",
       items: [
         { title: "Renovatie Herenhuis", location: "Ukkel, Brussel", type: "Residentieel" },
-        { title: "Commerciële Kantoorinrichting", location: "Europese Wijk", type: "Commercieel" },
-        { title: "Restauratie Art Deco Appartement", location: "Elsene", type: "Restauratie" },
-        { title: "Nieuwbouw Villa", location: "Tervuren", type: "Nieuwbouw" },
-        { title: "Restaurant Interieur", location: "Sint-Gillis", type: "Commercieel" },
-        { title: "Erfgoed Herenhuis", location: "Zavel", type: "Restauratie" },
+        { title: "Commerciële Kantoorinrichting", location: "Antwerpen", type: "Commercieel" },
+        { title: "Restauratie Art Deco Appartement", location: "Elsene, Brussel", type: "Restauratie" },
+        { title: "Nieuwbouw Villa", location: "Waterloo", type: "Nieuwbouw" },
+        { title: "Restaurant Interieur", location: "Gent", type: "Commercieel" },
+        { title: "Erfgoed Herenhuis", location: "Namen", type: "Restauratie" },
       ],
       view_all: "Bekijk Alle Projecten",
     },
@@ -338,7 +338,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Deskundige bouw-, renovatie- en afwerkingsdiensten voor residentiële en commerciële projecten in Brussel en Brabant.",
+        "Deskundige bouw-, renovatie- en afwerkingsdiensten voor residentiële en commerciële projecten in heel België.",
       services_title: "Diensten",
       services: [
         "Residentiële Renovatie",
@@ -365,10 +365,10 @@ export const translations = {
       cta: "Get a Quote",
     },
     hero: {
-      badge: "Construction & Renovation in Brussels",
-      headline: "Building Brussels,\nOne Project at a Time",
+      badge: "Construction & Renovation in Belgium",
+      headline: "Building Belgium,\nOne Project at a Time",
       subtitle:
-        "Expert construction, renovation, and finishing services for residential and commercial projects across Brussels and Brabant.",
+        "Expert construction, renovation, and finishing services for residential and commercial projects across Belgium.",
       cta_primary: "Get a Free Quote",
       cta_secondary: "View Our Projects",
     },
@@ -420,14 +420,14 @@ export const translations = {
       badge: "Our Work",
       title: "Featured Projects",
       subtitle:
-        "Discover a selection of our recent projects across Brussels and the surrounding region.",
+        "Discover a selection of our recent projects across Belgium.",
       items: [
         { title: "Maison de Maître Renovation", location: "Uccle, Brussels", type: "Residential" },
-        { title: "Commercial Office Fit-Out", location: "European Quarter", type: "Commercial" },
-        { title: "Art Deco Apartment Restoration", location: "Ixelles", type: "Restoration" },
-        { title: "New Build Villa", location: "Tervuren", type: "New Build" },
-        { title: "Restaurant Interior", location: "Saint-Gilles", type: "Commercial" },
-        { title: "Heritage Townhouse", location: "Sablon", type: "Restoration" },
+        { title: "Commercial Office Fit-Out", location: "Antwerp", type: "Commercial" },
+        { title: "Art Deco Apartment Restoration", location: "Ixelles, Brussels", type: "Restoration" },
+        { title: "New Build Villa", location: "Waterloo", type: "New Build" },
+        { title: "Restaurant Interior", location: "Ghent", type: "Commercial" },
+        { title: "Heritage Townhouse", location: "Namur", type: "Restoration" },
       ],
       view_all: "View All Projects",
     },
@@ -511,7 +511,7 @@ export const translations = {
     },
     footer: {
       description:
-        "Expert construction, renovation, and finishing services for residential and commercial projects across Brussels and Brabant.",
+        "Expert construction, renovation, and finishing services for residential and commercial projects across Belgium.",
       services_title: "Services",
       services: [
         "Residential Renovation",
