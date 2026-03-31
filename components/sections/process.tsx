@@ -3,35 +3,12 @@
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "@/lib/i18n";
 
-const steps = [
-  {
-    number: "01",
-    title: "Consultation",
-    description:
-      "We visit your site, discuss your vision, assess the scope, and provide a detailed estimate — all free of charge.",
-  },
-  {
-    number: "02",
-    title: "Design & Planning",
-    description:
-      "Our team creates detailed plans, handles permit applications, and prepares a comprehensive project timeline.",
-  },
-  {
-    number: "03",
-    title: "Construction",
-    description:
-      "Skilled craftsmen execute the work with precision. Regular updates and strict quality control at every stage.",
-  },
-  {
-    number: "04",
-    title: "Handover",
-    description:
-      "Final inspection, documentation, and handover. We provide a warranty and remain available for any follow-up needs.",
-  },
-];
+const stepNumbers = ["01", "02", "03", "04"];
 
 export default function Process() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,14 +20,13 @@ export default function Process() {
           variants={fadeUp}
         >
           <Badge variant="secondary" className="mb-4">
-            How We Work
+            {t.process.badge}
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            Our Proven Process
+            {t.process.title}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            A systematic approach refined over years of delivering construction
-            projects across Brussels. No surprises, just results.
+            {t.process.subtitle}
           </p>
         </motion.div>
 
@@ -67,14 +43,14 @@ export default function Process() {
             aria-hidden="true"
           />
 
-          {steps.map((step) => (
+          {t.process.steps.map((step, index) => (
             <motion.div
-              key={step.number}
+              key={index}
               className="relative text-center lg:text-left"
               variants={fadeUp}
             >
               <span className="block text-6xl font-bold text-secondary/20 mb-3 leading-none">
-                {step.number}
+                {stepNumbers[index]}
               </span>
               <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">

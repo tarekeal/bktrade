@@ -5,8 +5,11 @@ import { Building2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { staggerContainer, fadeUp } from "@/lib/animations";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Hero() {
+  const { t } = useTranslation();
+
   return (
     <section className="min-h-[calc(100vh-72px)] flex items-center py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -23,7 +26,7 @@ export default function Hero() {
                 variant="outline"
                 className="border-secondary/60 bg-secondary/10 text-secondary text-xs uppercase tracking-widest px-3 py-1 w-fit"
               >
-                Construction &amp; Renovation in Brussels
+                {t.hero.badge}
               </Badge>
             </motion.div>
 
@@ -31,25 +34,27 @@ export default function Hero() {
               variants={fadeUp}
               className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[1.05]"
             >
-              Building Brussels,
-              <br />
-              One Project at a Time
+              {t.hero.headline.split("\n").map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="text-lg sm:text-xl text-muted-foreground max-w-lg leading-relaxed"
             >
-              Expert construction, renovation, and finishing services for
-              residential and commercial projects across Brussels and Brabant.
+              {t.hero.subtitle}
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-wrap gap-4 pt-2">
               <Button variant="secondary" size="lg" className="text-base">
-                Get a Free Quote
+                {t.hero.cta_primary}
               </Button>
               <Button variant="outline" size="lg" className="text-base">
-                View Our Projects
+                {t.hero.cta_secondary}
               </Button>
             </motion.div>
           </div>

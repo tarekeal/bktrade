@@ -5,9 +5,11 @@ import { Hammer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { siteConfig } from "@/lib/config";
+import { useTranslation } from "@/lib/i18n";
 import Link from "next/link";
 
 export default function CTA() {
+  const { t } = useTranslation();
   return (
     <section className="bg-muted/30 border-y border-border py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,20 +23,18 @@ export default function CTA() {
           {/* Text Column */}
           <motion.div variants={fadeUp} className="flex flex-col gap-6">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Ready to Start Your Project?
+              {t.cta.title}
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-lg">
-              Whether you&apos;re planning a renovation, new build, or
-              commercial fit-out, our team is ready to bring your vision to
-              life.
+              {t.cta.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Button variant="secondary" size="lg" asChild>
-                <Link href="#contact">Get a Free Quote</Link>
+                <Link href="#contact">{t.cta.cta_primary}</Link>
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
-                  Call Us Now &mdash; {siteConfig.phone}
+                  {t.cta.cta_secondary} &mdash; {siteConfig.phone}
                 </a>
               </Button>
             </div>

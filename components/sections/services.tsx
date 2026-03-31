@@ -19,53 +19,20 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { staggerContainer, fadeUp } from "@/lib/animations";
+import { useTranslation } from "@/lib/i18n";
 
-interface Service {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
-const services: Service[] = [
-  {
-    icon: Building2,
-    title: "General Construction",
-    description:
-      "New builds from foundation to finishing. Residential homes, apartments, and commercial buildings built to the highest Belgian standards.",
-  },
-  {
-    icon: Hammer,
-    title: "Renovation & Restoration",
-    description:
-      "Breathing new life into Brussels' architectural heritage. Complete renovations that respect the city's character while modernizing for comfort.",
-  },
-  {
-    icon: PaintBucket,
-    title: "Interior Finishing",
-    description:
-      "Premium interior work including plastering, painting, flooring, and custom joinery. Flawless execution in every detail.",
-  },
-  {
-    icon: Wrench,
-    title: "Plumbing & HVAC",
-    description:
-      "Complete plumbing installations, central heating systems, and modern ventilation solutions for energy-efficient living.",
-  },
-  {
-    icon: Zap,
-    title: "Electrical Work",
-    description:
-      "Full electrical installations compliant with Belgian RGIE/AREI regulations. From wiring to smart home integration.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Project Management",
-    description:
-      "End-to-end project coordination. We manage timelines, subcontractors, permits, and budgets so you can focus on your vision.",
-  },
+const serviceIcons: LucideIcon[] = [
+  Building2,
+  Hammer,
+  PaintBucket,
+  Wrench,
+  Zap,
+  ClipboardList,
 ];
 
 export default function Services() {
+  const { t } = useTranslation();
+
   return (
     <section className="py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,22 +49,20 @@ export default function Services() {
               variant="outline"
               className="border-secondary/60 bg-secondary/10 text-secondary text-xs uppercase tracking-widest px-3 py-1 mb-4"
             >
-              Our Services
+              {t.services.badge}
             </Badge>
           </motion.div>
           <motion.h2
             variants={fadeUp}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4"
           >
-            Comprehensive Construction Solutions
+            {t.services.title}
           </motion.h2>
           <motion.p
             variants={fadeUp}
             className="text-lg text-muted-foreground leading-relaxed"
           >
-            From groundbreaking to the final coat of paint, we deliver
-            end-to-end construction and renovation services tailored to your
-            needs.
+            {t.services.subtitle}
           </motion.p>
         </motion.div>
 
@@ -109,10 +74,10 @@ export default function Services() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {services.map((service) => {
-            const Icon = service.icon;
+          {t.services.items.map((service, index) => {
+            const Icon = serviceIcons[index];
             return (
-              <motion.div key={service.title} variants={fadeUp}>
+              <motion.div key={index} variants={fadeUp}>
                 <Card className="h-full transition-colors duration-[var(--duration-micro,200ms)] hover:border-secondary/40 bg-card">
                   <CardHeader>
                     <Icon className="h-10 w-10 text-secondary mb-2" />

@@ -4,29 +4,11 @@ import { motion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-
-const testimonials = [
-  {
-    quote:
-      "BK Trade transformed our 1920s townhouse into a modern family home while preserving all the original Art Deco details. Exceptional craftsmanship.",
-    name: "Marie Dubois",
-    role: "Homeowner in Ixelles",
-  },
-  {
-    quote:
-      "Professional, reliable, and always on schedule. They managed our 2000m\u00B2 office renovation without a single day of delay.",
-    name: "Thomas Verhoeven",
-    role: "Property Manager",
-  },
-  {
-    quote:
-      "From initial consultation to final handover, the team was transparent about costs and timeline. The quality of their finishing work is outstanding.",
-    name: "Sophie Laurent",
-    role: "Architect",
-  },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function Testimonials() {
+  const { t } = useTranslation();
+
   return (
     <section className="py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,10 +20,10 @@ export default function Testimonials() {
           variants={fadeUp}
         >
           <Badge variant="secondary" className="mb-4">
-            Testimonials
+            {t.testimonials.badge}
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            What Our Clients Say
+            {t.testimonials.title}
           </h2>
         </motion.div>
 
@@ -52,8 +34,8 @@ export default function Testimonials() {
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
         >
-          {testimonials.map((testimonial) => (
-            <motion.div key={testimonial.name} variants={fadeUp}>
+          {t.testimonials.items.map((testimonial, index) => (
+            <motion.div key={index} variants={fadeUp}>
               <Card className="h-full border-border transition-colors duration-[var(--duration-micro)] ease-[var(--ease-default)] hover:border-secondary/30">
                 <CardContent className="p-6 flex flex-col h-full">
                   <span

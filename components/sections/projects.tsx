@@ -6,41 +6,10 @@ import { fadeUp, staggerContainer } from "@/lib/animations";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-
-const projects = [
-  {
-    title: "Maison de Maître Renovation",
-    location: "Uccle, Brussels",
-    type: "Residential",
-  },
-  {
-    title: "Commercial Office Fit-Out",
-    location: "European Quarter",
-    type: "Commercial",
-  },
-  {
-    title: "Art Deco Apartment Restoration",
-    location: "Ixelles",
-    type: "Restoration",
-  },
-  {
-    title: "New Build Villa",
-    location: "Tervuren",
-    type: "New Build",
-  },
-  {
-    title: "Restaurant Interior",
-    location: "Saint-Gilles",
-    type: "Commercial",
-  },
-  {
-    title: "Heritage Townhouse",
-    location: "Sablon",
-    type: "Restoration",
-  },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function Projects() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -52,14 +21,13 @@ export default function Projects() {
           variants={fadeUp}
         >
           <Badge variant="secondary" className="mb-4">
-            Our Work
+            {t.projects.badge}
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            Featured Projects
+            {t.projects.title}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            From historic renovations to contemporary new builds, explore a
-            selection of our work across Brussels and beyond.
+            {t.projects.subtitle}
           </p>
         </motion.div>
 
@@ -70,8 +38,8 @@ export default function Projects() {
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
         >
-          {projects.map((project) => (
-            <motion.div key={project.title} variants={fadeUp}>
+          {t.projects.items.map((project, index) => (
+            <motion.div key={index} variants={fadeUp}>
               <Card
                 className={cn(
                   "group overflow-hidden border-border",
@@ -108,7 +76,7 @@ export default function Projects() {
           variants={fadeUp}
         >
           <Button variant="outline" size="lg">
-            View All Projects
+            {t.projects.view_all}
           </Button>
         </motion.div>
       </div>

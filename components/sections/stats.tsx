@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { fadeIn } from "@/lib/animations";
+import { useTranslation } from "@/lib/i18n";
 
 interface Stat {
   value: number;
@@ -10,11 +11,11 @@ interface Stat {
   label: string;
 }
 
-const stats: Stat[] = [
-  { value: 15, suffix: "+", label: "Years Experience" },
-  { value: 500, suffix: "+", label: "Projects Completed" },
-  { value: 98, suffix: "%", label: "Client Satisfaction" },
-  { value: 50, suffix: "+", label: "Team Members" },
+const statsData = [
+  { value: 15, suffix: "+", key: "years" as const },
+  { value: 500, suffix: "+", key: "projects" as const },
+  { value: 98, suffix: "%", key: "satisfaction" as const },
+  { value: 50, suffix: "+", key: "team" as const },
 ];
 
 function useCounter(target: number, isVisible: boolean, duration = 1500) {
@@ -61,6 +62,7 @@ function StatItem({ stat, isVisible }: { stat: Stat; isVisible: boolean }) {
 }
 
 export default function Stats() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -93,8 +95,8 @@ export default function Stats() {
           animate={isVisible ? "visible" : "hidden"}
           className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-0 sm:divide-x sm:divide-border"
         >
-          {stats.map((stat) => (
-            <StatItem key={stat.label} stat={stat} isVisible={isVisible} />
+          {statsData.map((item) => (
+            <StatItem key={item.key} stat={{ value: item.value, suffix: item.suffix, label: t.stats[item.key] }} isVisible={isVisible} />
           ))}
         </motion.div>
       </div>

@@ -6,17 +6,20 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
+import { useTranslation } from "@/lib/i18n";
+import { locales, localeLabels } from "@/lib/translations";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale, t, setLocale } = useTranslation();
+
+  const navLinks = [
+    { label: t.nav.services, href: "#services" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.contact, href: "#contact" },
+  ];
 
   useEffect(() => {
     function handleScroll() {
@@ -59,8 +62,27 @@ export default function Nav() {
 
         {/* Right side */}
         <div className="flex items-center gap-3">
+          {/* Language Switcher (desktop) */}
+          <div className="hidden md:flex gap-1" role="group" aria-label="Language switcher">
+            {locales.map((loc) => (
+              <button
+                key={loc}
+                onClick={() => setLocale(loc)}
+                className={cn(
+                  "h-7 px-2.5 rounded-full text-xs font-semibold transition-colors",
+                  locale === loc
+                    ? "bg-secondary text-secondary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+                aria-current={locale === loc ? "true" : undefined}
+              >
+                {localeLabels[loc]}
+              </button>
+            ))}
+          </div>
+
           <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
-            <Link href="#contact">Get a Quote</Link>
+            <Link href="#contact">{t.nav.cta}</Link>
           </Button>
 
           {/* Mobile hamburger */}
@@ -77,6 +99,25 @@ export default function Nav() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <nav className="flex flex-col gap-6 pt-8" aria-label="Mobile navigation">
+                {/* Language Switcher (mobile) */}
+                <div className="flex gap-1" role="group" aria-label="Language switcher">
+                  {locales.map((loc) => (
+                    <button
+                      key={loc}
+                      onClick={() => setLocale(loc)}
+                      className={cn(
+                        "h-7 px-2.5 rounded-full text-xs font-semibold transition-colors",
+                        locale === loc
+                          ? "bg-secondary text-secondary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      )}
+                      aria-current={locale === loc ? "true" : undefined}
+                    >
+                      {localeLabels[loc]}
+                    </button>
+                  ))}
+                </div>
+
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
@@ -89,7 +130,7 @@ export default function Nav() {
                 ))}
                 <Button variant="secondary" size="lg" asChild className="mt-4">
                   <Link href="#contact" onClick={() => setMobileOpen(false)}>
-                    Get a Quote
+                    {t.nav.cta}
                   </Link>
                 </Button>
               </nav>

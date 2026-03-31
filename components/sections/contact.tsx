@@ -9,33 +9,35 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import { siteConfig } from "@/lib/config";
-
-const contactInfo = [
-  {
-    icon: MapPin,
-    label: "Address",
-    value: siteConfig.address,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
-    icon: Clock,
-    label: "Hours",
-    value: siteConfig.hours,
-  },
-] as const;
+import { useTranslation } from "@/lib/i18n";
 
 export default function Contact() {
+  const { t } = useTranslation();
+
+  const contactInfo = [
+    {
+      icon: MapPin,
+      label: t.contact.info.address,
+      value: siteConfig.address,
+    },
+    {
+      icon: Phone,
+      label: t.contact.info.phone,
+      value: siteConfig.phone,
+      href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
+    },
+    {
+      icon: Mail,
+      label: t.contact.info.email,
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+    },
+    {
+      icon: Clock,
+      label: t.contact.info.hours,
+      value: siteConfig.hours,
+    },
+  ] as const;
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,26 +55,26 @@ export default function Contact() {
                 variant="outline"
                 className="border-secondary/60 bg-secondary/10 text-secondary text-xs uppercase tracking-widest px-3 py-1 mb-4"
               >
-                Contact Us
+                {t.contact.badge}
               </Badge>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-                Get In Touch
+                {t.contact.title}
               </h2>
             </div>
 
             <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">{t.contact.form.name}</Label>
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Your full name"
+                    placeholder={t.contact.form.name}
                     autoComplete="name"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t.contact.form.email}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -84,7 +86,7 @@ export default function Contact() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="phone">Phone</Label>
+                  <Label htmlFor="phone">{t.contact.form.phone}</Label>
                   <Input
                     id="phone"
                     type="tel"
@@ -93,35 +95,35 @@ export default function Contact() {
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label htmlFor="project-type">Project Type</Label>
+                  <Label htmlFor="project-type">{t.contact.form.project_type}</Label>
                   <select
                     id="project-type"
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     defaultValue=""
                   >
                     <option value="" disabled>
-                      Select a type
+                      {t.contact.form.project_type}
                     </option>
-                    <option value="renovation">Renovation</option>
-                    <option value="new-build">New Build</option>
-                    <option value="commercial">Commercial</option>
-                    <option value="interior">Interior</option>
-                    <option value="other">Other</option>
+                    {t.contact.form.project_types.map((type) => (
+                      <option key={type} value={type.toLowerCase()}>
+                        {type}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <Label htmlFor="message">Message</Label>
+                <Label htmlFor="message">{t.contact.form.message}</Label>
                 <Textarea
                   id="message"
-                  placeholder="Tell us about your project..."
+                  placeholder={t.contact.form.message}
                   rows={5}
                 />
               </div>
 
               <Button type="submit" variant="secondary" size="lg" className="w-full">
-                Send Message
+                {t.contact.form.submit}
               </Button>
             </form>
           </motion.div>

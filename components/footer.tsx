@@ -1,23 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { useTranslation } from "@/lib/i18n";
 
-const services = [
-  "Residential Renovation",
-  "Commercial Fit-Out",
-  "Interior Finishing",
-  "New Construction",
-  "Bathroom & Kitchen",
-  "Painting & Decorating",
-];
-
-const company = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
-];
+const companyHrefs = ["#about", "#projects", "#testimonials", "#contact"];
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-foreground text-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -29,8 +19,7 @@ export default function Footer() {
               <span>Trade</span>
             </Link>
             <p className="text-background/60 text-sm leading-relaxed">
-              Expert construction, renovation, and finishing services for
-              residential and commercial projects across Brussels and Brabant.
+              {t.footer.description}
             </p>
             <div className="flex items-center gap-4 pt-2">
               <a
@@ -60,10 +49,10 @@ export default function Footer() {
           {/* Column 2: Services */}
           <div>
             <h3 className="font-semibold text-sm uppercase tracking-widest mb-4">
-              Services
+              {t.footer.services_title}
             </h3>
             <ul className="flex flex-col gap-2.5">
-              {services.map((service) => (
+              {t.footer.services.map((service) => (
                 <li key={service}>
                   <Link
                     href="#services"
@@ -79,16 +68,16 @@ export default function Footer() {
           {/* Column 3: Company */}
           <div>
             <h3 className="font-semibold text-sm uppercase tracking-widest mb-4">
-              Company
+              {t.footer.company_title}
             </h3>
             <ul className="flex flex-col gap-2.5">
-              {company.map((item) => (
-                <li key={item.label}>
+              {t.footer.company.map((label, i) => (
+                <li key={label}>
                   <Link
-                    href={item.href}
+                    href={companyHrefs[i]}
                     className="text-background/60 hover:text-secondary transition-colors text-sm"
                   >
-                    {item.label}
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -98,7 +87,7 @@ export default function Footer() {
           {/* Column 4: Contact */}
           <div>
             <h3 className="font-semibold text-sm uppercase tracking-widest mb-4">
-              Contact
+              {t.footer.contact_title}
             </h3>
             <ul className="flex flex-col gap-3 text-sm text-background/60">
               <li>{siteConfig.address}</li>
@@ -125,9 +114,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-background/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-background/40 text-sm">
-            &copy; {new Date().getFullYear()} BK Trade. All rights reserved.
+            &copy; {new Date().getFullYear()} BK Trade. {t.footer.rights}
           </p>
-          <p className="text-background/40 text-sm">Made in Brussels</p>
+          <p className="text-background/40 text-sm">{t.footer.made_in}</p>
         </div>
       </div>
     </footer>
